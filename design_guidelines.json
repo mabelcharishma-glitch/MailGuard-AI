@@ -1,0 +1,109 @@
+{
+  "project_name": "MailGuard",
+  "theme_strategy": "hybrid_dark_light",
+  "typography": {
+    "headings": {
+      "family": "Chivo",
+      "weights": ["300", "900"],
+      "instructions": "Use Chivo for all headings. Apply tracking-tight for H1/H2 to create a high-tension, authoritative look."
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "weights": ["400", "500"],
+      "instructions": "Use for all body copy. Left-align paragraphs for readability. Avoid center alignment."
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "weights": ["400", "600"],
+      "instructions": "MANDATORY for LIME highlights, confidence scores, history timestamps, and code blocks."
+    }
+  },
+  "colors": {
+    "archetype": "Swiss & High-Contrast (Tech/Security)",
+    "light": {
+      "background": "#FAFAFA",
+      "foreground": "#09090B",
+      "card": "#FFFFFF",
+      "border": "#E4E4E7"
+    },
+    "dark": {
+      "background": "#09090B",
+      "foreground": "#FAFAFA",
+      "card": "#18181B",
+      "border": "#27272A"
+    },
+    "states": {
+      "spam": "#E5484D",
+      "ham": "#17C964",
+      "focus": "#006FEE"
+    },
+    "instructions": "No purple gradients. Use solid colors. Tint neutral greys with blue (cool). High visibility for Spam (Signal Red) and Ham (Secure Mint). For LIME highlights, use tinted backgrounds (e.g., bg-destructive/20 with text-destructive for spam words)."
+  },
+  "visual_enhancers": {
+    "icons": "Use @phosphor-icons/react (Duotone or Regular weight). Do not use default Lucide if possible.",
+    "surfaces": "Grid Borders (The Technical Look). Expose the layout skeleton using 1px borders. Minimal border radius (rounded-sm). Use Glassmorphism (Crystal) only for the sticky top navigation."
+  },
+  "component_name": [
+    "DetectorWidget",
+    "BatchUploadZone",
+    "ModelPerformanceDashboard",
+    "HistoryTable",
+    "ModelInsightsView",
+    "LimeTextExplainer"
+  ],
+  "grids": "Use The Bento Grid Protocol. High Density (Mode B) for Dashboards (grid-cols-1 md:grid-cols-4).",
+  "layouts": {
+    "spacing": "Generous Spacing (p-6 to p-12 inside cards). Ensure elements have breathing room.",
+    "navigation": "Sticky Header with Glassmorphism (backdrop-blur-xl bg-background/70 border-b border-border/40 z-50).",
+    "alignment": "Optical alignment over geometrical. Left-align forms, widgets, and dense content."
+  },
+  "motion": {
+    "transitions": "Use framer-motion. No `transition: all`. Target `transform` and `opacity` explicitly.",
+    "hover_states": "Cards: slight lift (-translate-y-1) and subtle shadow. Interactive text: crisp color transition."
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 ratio (WCAG AA).",
+    "focus": "Must have higher contrast. e.g., `focus:ring-2 focus:ring-offset-2 focus:ring-primary`",
+    "motion": "Respect `prefers-reduced-motion`."
+  },
+  "media": "Use abstract data visualizations for empty states and background layers. Maintain high contrast with overlays.",
+  "3d_libraries_and_steps": {
+    "library": "Not strictly required for this professional text-heavy UI, but Recharts is MANDATORY for the Model Performance Dashboard (Bar charts for metrics, Line charts for drift, Pie for Spam/Ham ratio)."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1750969185331-e03829f72c7d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwbmV0d29ya3xlbnwwfHx8fDE3ODUyNzA2NzF8MA&ixlib=rb-4.1.0&q=85",
+      "category": "hero_background",
+      "description": "Abstract data visualization network. Apply heavy opacity overlay (e.g., bg-black/80 or dark gradient) so foreground text remains perfectly readable. Use in the Model Insights or Hero section."
+    }
+  ],
+  "component_path": "/app/frontend/src/components/ui/",
+  "instructions_to_main_agent": [
+    "Install specific fonts: `@fontsource/chivo`, `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-mono`.",
+    "Install `@phosphor-icons/react`, `recharts`, and `framer-motion`.",
+    "Do NOT use HTML `<select>` or `<input type='date'>`. Use Shadcn equivalents.",
+    "Strictly follow the light/dark theme variables. Implement a theme toggle in the navbar.",
+    "Do not center-align everything. Left-align dashboard content for authoritative analytical clarity.",
+    "Add 'data-testid' to ALL interactive and key informational elements (buttons, inputs, results).",
+    "For the History Page, use a data-dense Table component.",
+    "For LIME explainability, create inline text highlights where spam-contributing words have a colored background (e.g., bg-destructive/20 text-destructive font-mono)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not use generic centered layouts or simplistic gradients.",
+    "Create depth through layered design elements with z-index hierarchy and crisp 1px borders.",
+    "Do NOT apply universal transition (e.g., `transition: all`). Target specific properties.",
+    "Do NOT center align the app container in CSS (`.App { text-align: center; }`).",
+    "Always use modern button styles (pill-shaped or sharp) with interaction animations.",
+    "NEVER use AI assistant emojis (🤖, 🧠, 💡, 🔮).",
+    "Every interaction needs micro-animations (hover states, transitions).",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Use `sonner` for all toast notifications.",
+    "Prioritize using Shadcn components and avoid building complex custom logic for standard UI elements."
+  ],
+  "general_ui_ux_design_guidelines": [
+    "Design for trust signals: Immediate signal -> Verifiable proof -> Operational detail.",
+    "Reduce visual noise around the text classification area so the LIME insights naturally pop.",
+    "Use a 'Grid Borders' tech look for the dashboard to emphasize precision and data security.",
+    "Avoid the cliché 'purple gradient on white' aesthetic. Stick to structural grayscale with vibrant, functional accent colors (Signal Red for Spam, Secure Mint for Ham)."
+  ]
+}
