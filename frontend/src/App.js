@@ -1,55 +1,39 @@
-import { useEffect } from "react";
-import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { Toaster } from "sonner";
+import "@/App.css";
+import { ThemeProvider } from "@/lib/theme";
+import Navbar from "@/components/Navbar";
+import Detector from "@/pages/Detector";
+import BatchUpload from "@/pages/BatchUpload";
+import Dashboard from "@/pages/Dashboard";
+import History from "@/pages/History";
+import ModelInsights from "@/pages/ModelInsights";
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <ThemeProvider>
+      <div className="App bg-background text-foreground min-h-screen">
+        <BrowserRouter>
+          <Navbar />
+          <main data-testid="main-content">
+            <Routes>
+              <Route path="/" element={<Detector />} />
+              <Route path="/batch" element={<BatchUpload />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/history" element={<History />} />
+              <Route path="/insights" element={<ModelInsights />} />
+            </Routes>
+          </main>
+          <footer className="border-t border-border mt-16">
+            <div className="max-w-7xl mx-auto px-6 py-8 flex items-center justify-between text-xs font-mono text-muted-foreground">
+              <span>MailGuard · scikit-learn · TF-IDF + Naive Bayes · LIME</span>
+              <span>Portfolio project — built for demos and interviews</span>
+            </div>
+          </footer>
+        </BrowserRouter>
+        <Toaster position="top-right" theme="system" toastOptions={{ style: { fontFamily: "IBM Plex Mono, monospace", fontSize: "13px" } }} />
+      </div>
+    </ThemeProvider>
   );
 }
 
